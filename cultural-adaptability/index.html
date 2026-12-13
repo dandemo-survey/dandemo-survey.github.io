@@ -425,6 +425,12 @@
 </div>
 
 <script>
+const STORE_NS = "cultural_";
+const store = {
+  get: k => localStorage.getItem(STORE_NS + k),
+  set: (k, v) => localStorage.setItem(STORE_NS + k, v),
+  remove: k => localStorage.removeItem(STORE_NS + k)
+};
 const COPY = {
   en: {
     eyebrow: "Assessment 2",
@@ -583,7 +589,7 @@ let resetArmed = false;
 let resetTimer = null;
 
 function getAnswer(qId) {
-  const v = parseInt(localStorage.getItem(qId) || "", 10);
+  const v = parseInt(store.get(qId) || "", 10);
   return v >= 1 && v <= 5 ? v : null;
 }
 
@@ -637,7 +643,7 @@ function renderQuestions() {
   root.querySelectorAll(".opt-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const qid = btn.dataset.qid;
-      localStorage.setItem(qid, btn.dataset.val);
+      store.set(qid, btn.dataset.val);
 
       const card = btn.closest(".q-card");
       card.classList.add("answered");
@@ -722,8 +728,8 @@ function wireResetButton(btn, key) {
     clearTimeout(resetTimer);
     btn.classList.remove("confirming");
     btn.textContent = t[key];
-    COPY.en.questions.forEach(q => localStorage.removeItem(q.id));
-    localStorage.removeItem("reflection_note");
+    COPY.en.questions.forEach(q => store.remove(q.id));
+    store.remove("reflection_note");
     noteEl.value = "";
     renderQuestions();
     updateResults();
@@ -747,9 +753,9 @@ document.querySelectorAll(".lang-btn").forEach(btn => {
 wireResetButton(document.getElementById("reset-btn-locked"), "clearBtn");
 wireResetButton(document.getElementById("reset-btn-done"), "retakeBtn");
 
-noteEl.value = localStorage.getItem("reflection_note") || "";
+noteEl.value = store.get("reflection_note") || "";
 noteEl.addEventListener("input", () => {
-  localStorage.setItem("reflection_note", noteEl.value);
+  store.set("reflection_note", noteEl.value);
 });
 
 applyStaticCopy();
