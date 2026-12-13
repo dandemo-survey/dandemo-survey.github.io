@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DandeMo · Cultural Adaptability</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #FAF0DF;
+    --card: #F3E4C6;
+    --surface: #FFF8EC;
+    --ink: #1E2B24;
+    --ink-muted: #5B665F;
+    --line: rgba(30, 43, 36, 0.14);
+    --green: #0E6E52;
+    --green-soft: rgba(14, 110, 82, 0.12);
+    --terracotta: #B84A27;
+    --btn-bg: #EFE0C2;
+    --shadow: 0 2px 10px rgba(30, 43, 36, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141917;
+      --card: #1D2421;
+      --surface: #232B27;
+      --ink: #F4EFE6;
+      --ink-muted: #A4ACA6;
+      --line: rgba(244, 239, 230, 0.14);
+      --green: #4DA98A;
+      --green-soft: rgba(77, 169, 138, 0.16);
+      --terracotta: #E07D5A;
+      --btn-bg: #2A332E;
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    font-family: "Bodoni Moda", "Hahmlet", Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .brand-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .lang-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .lang-btn.active {
+    background: var(--green);
+    color: #FFFFFF;
+  }
+  .progress-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green);
+    background: var(--green-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 4px;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-family: "Bodoni Moda", "Hahmlet", Georgia, serif;
+    font-size: clamp(26px, 5.5vw, 33px);
+    font-weight: 600;
+    color: var(--green);
+    letter-spacing: -0.015em;
+    line-height: 1.18;
+  }
+  .subtitle {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+
+  .track {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--card);
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: var(--green);
+    transition: width 0.25s ease;
+  }
+
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 16px 15px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s ease;
+  }
+  .q-card.answered {
+    border-color: var(--green);
+  }
+  .q-text {
+    font-size: 15px;
+    font-weight: 500;
+    margin: 0 0 13px;
+    color: var(--ink);
+  }
+
+  .scale {
+    display: flex;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .opt-btn {
+    appearance: none;
+    width: 44px;
+    height: 40px;
+    flex: 0 0 44px;
+    border: 1px solid var(--line);
+    background: var(--btn-bg);
+    color: var(--ink);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .opt-btn:active { transform: scale(0.95); }
+  .opt-btn.selected {
+    background: var(--green);
+    border-color: var(--green);
+    color: #FFFFFF;
+  }
+  .scale-legend {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-top: 7px;
+    max-width: 252px;
+  }
+
+  .note-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 15px 16px;
+    margin-top: 16px;
+  }
+  .note-card label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .note-hint {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin: 0 0 9px;
+  }
+  textarea {
+    width: 100%;
+    min-height: 76px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    padding: 10px 12px;
+    resize: vertical;
+  }
+  textarea:focus {
+    outline: 2px solid var(--green);
+    outline-offset: 1px;
+  }
+
+  .results-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 18px;
+    margin-top: 18px;
+    box-shadow: var(--shadow);
+  }
+  .results-locked {
+    text-align: center;
+    padding: 14px 8px;
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+  .score-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  .score-badge {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: var(--green-soft);
+    border: 2px solid var(--green);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .score-num {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--green);
+    line-height: 1;
+  }
+  .score-den {
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+  .band-title {
+    margin: 0 0 3px;
+    font-family: "Bodoni Moda", "Hahmlet", Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--green);
+  }
+  .band-desc {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+
+  .highlight-box {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 13px 14px;
+    font-size: 13.5px;
+    margin-bottom: 14px;
+  }
+  .highlight-box p { margin: 0 0 6px; }
+  .highlight-box p:last-child { margin-bottom: 0; }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 14px;
+  }
+  .btn-primary {
+    flex: 1 1 200px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: var(--green);
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn-secondary {
+    flex: 1 1 170px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink-muted);
+    border: 1px solid var(--line);
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .btn-ghost.confirming {
+    border-color: var(--terracotta);
+    color: var(--terracotta);
+  }
+
+  .disclaimer {
+    margin-top: 16px;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand-row">
+    <div class="brand">DandeMo</div>
+    <div class="brand-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ko">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh">中文</button>
+      </div>
+      <div class="progress-pill" id="progress-pill">0 / 5</div>
+    </div>
+  </div>
+
+  <div class="eyebrow" id="eyebrow-text">Assessment 2</div>
+  <h1 id="page-title">Cultural Adaptability</h1>
+  <p class="subtitle" id="page-subtitle">Rate how true each statement is for you right now. 1 = Not at all true · 5 = Completely true</p>
+
+  <div class="track"><div class="fill" id="progress-fill"></div></div>
+
+  <main id="questions-root"></main>
+
+  <section class="note-card">
+    <label for="reflection-note" id="note-label">Personal note (optional)</label>
+    <p class="note-hint" id="note-hint">Which part of daily life in Korea feels easiest—or most tiring—right now?</p>
+    <textarea id="reflection-note" placeholder="Jot down a thought..."></textarea>
+  </section>
+
+  <section class="results-card" id="results-section">
+    <div id="results-locked" class="results-locked">
+      <strong id="locked-title">Your Cultural Adaptability Snapshot</strong><br>
+      <span id="locked-remaining">Answer all 5 statements above to see your score and focus area.</span>
+    </div>
+    <div id="results-unlocked" style="display:none;">
+      <div id="results-body"></div>
+      <div class="actions">
+        <a class="btn-primary" id="btn-book" href="https://docs.google.com/forms/d/e/1FAIpQLSfIyrDAYINBPCvpp2_QXgQxuowlKHWHIYO3F2LeIVWHeTlccg/viewform">Book Free 20-Min Call</a>
+        <a class="btn-secondary" id="btn-kakao" href="https://pf.kakao.com/_xfDVxmX/chat">Chat on KakaoTalk</a>
+        <button type="button" class="btn-ghost" id="reset-btn-done">Retake</button>
+      </div>
+      <div class="highlight-box" style="margin-top:14px; margin-bottom:0; border:1px dashed var(--line);">
+        <p><strong id="survey-title">Help Shape Better Support (3–5 Min Survey)</strong></p>
+        <p id="survey-desc" style="font-size:12.5px; color:var(--ink-muted);">Share your anonymous experience as a multicultural woman in Korea for DandeMo's white paper research.</p>
+        <a class="btn-secondary" id="btn-survey-en" href="https://docs.google.com/forms/d/e/1FAIpQLSfOFpHlLJMWtPbpth8kqAhUrCR0KIbfErieN1uLbinJutfocQ/viewform" style="width:100%; margin-top:8px;">Take Research Survey</a>
+        <a class="btn-secondary" id="btn-survey-ko" href="https://docs.google.com/forms/d/e/1FAIpQLSdov0LwIxq_q4NqIEZ3J4XpXJga3kV0UXujp27Wd1-3BmkISg/viewform" style="width:100%; margin-top:8px; display:none;">연구 설문 참여하기</a>
+        <a class="btn-secondary" id="btn-survey-zh" href="https://docs.google.com/forms/d/e/1FAIpQLSf7O7ChV0RS1q8eWo9duANAZ6JpeF_rNqp0BShNYvWUzjsdWQ/viewform" style="width:100%; margin-top:8px; display:none;">参与研究问卷</a>
+      </div>
+    </div>
+    <div id="results-locked-actions" class="actions" style="justify-content:center;">
+      <button type="button" class="btn-ghost" id="reset-btn-locked">Clear answers</button>
+    </div>
+  </section>
+
+  <p class="disclaimer" id="disclaimer-text">Inspired by DandeMo.page · For personal reflection, not a clinical diagnosis.</p>
+</div>
+
+<script>
+const COPY = {
+  en: {
+    eyebrow: "Assessment 2",
+    title: "Cultural Adaptability",
+    subtitle: "Rate how true each statement is for you right now. 1 = Not at all true · 5 = Completely true",
+    answered: (n, total) => `${n} / ${total} answered`,
+    lowLabel: "Not at all true",
+    highLabel: "Completely true",
+    noteLabel: "Personal note (optional)",
+    noteHint: "Which part of daily life in Korea feels easiest—or most tiring—right now?",
+    notePlaceholder: "Jot down a thought...",
+    lockedTitle: "Your Cultural Adaptability Snapshot",
+    lockedRemaining: (left, total) => `Answer all ${total} statements above (${left} left) to see your score and focus area.`,
+    ofMax: "of 25",
+    strongestLabel: "Strongest anchor:",
+    nurtureLabel: "Area to nurture:",
+    bookBtn: "Book Free 20-Min Call",
+    kakaoBtn: "Chat on KakaoTalk",
+    surveyTitle: "Help Shape Better Support (3–5 Min Survey)",
+    surveyDesc: "Share your anonymous experience as a multicultural woman in Korea for DandeMo's white paper research.",
+    surveyBtn: "Take Research Survey",
+    retakeBtn: "Retake",
+    clearBtn: "Clear answers",
+    confirmClear: "Tap again to clear",
+    disclaimer: "Inspired by DandeMo.page · For personal reflection, not a clinical diagnosis.",
+    bands: {
+      high: {
+        title: "Rooted & Navigating Well",
+        desc: "You have found solid footing in Korea while staying connected to who you are."
+      },
+      mid: {
+        title: "Finding Your Footing",
+        desc: "You are adapting steadily, with one or two areas where practical tools or community can ease the friction."
+      },
+      low: {
+        title: "Early Integration Stage",
+        desc: "Navigating a new culture takes real energy—focused support on systems, language, or community can help."
+      }
+    },
+    questions: [
+      { id: "q_1", area: "Korean systems", text: "I am comfortable navigating everyday Korean systems (e.g. banking, healthcare, government services)." },
+      { id: "q_2", area: "Language & communication", text: "I can communicate my needs in Korean, or have strategies for when language is a barrier." },
+      { id: "q_3", area: "Social connection", text: "I have built at least some meaningful social connections since arriving in South Korea." },
+      { id: "q_4", area: "Cultural identity", text: "I feel I can maintain my cultural identity while adapting to life in South Korea." },
+      { id: "q_5", area: "Navigating differences", text: "I feel confident handling cultural differences or misunderstandings at work or in daily life." }
+    ]
+  },
+  ko: {
+    eyebrow: "자가진단 2",
+    title: "문화 적응력 자가진단",
+    subtitle: "지금 나에게 얼마나 해당하는지 선택해 주세요. 1 = 전혀 아니다 · 5 = 매우 그렇다",
+    answered: (n, total) => `${n} / ${total} 완료`,
+    lowLabel: "전혀 아니다",
+    highLabel: "매우 그렇다",
+    noteLabel: "나만의 메모 (선택)",
+    noteHint: "요즘 한국 생활에서 가장 수월한 부분과 가장 피로한 부분은 무엇인가요?",
+    notePlaceholder: "떠오르는 생각을 가볍게 적어 보세요...",
+    lockedTitle: "나의 문화 적응력 결과",
+    lockedRemaining: (left, total) => `위 ${total}개 문항에 모두 답하시면(${left}개 남음) 점수와 도움 포인트를 확인할 수 있어요.`,
+    ofMax: "/ 25점",
+    strongestLabel: "가장 안정적인 영역:",
+    nurtureLabel: "조금 더 채울 영역:",
+    bookBtn: "무료 20분 상담 예약",
+    kakaoBtn: "카카오톡 1:1 상담",
+    surveyTitle: "다문화 여성 백서 설문 참여 (3~5분)",
+    surveyDesc: "한국 생활에서 겪는 어려움과 필요한 지원을 익명으로 들려주세요. 더 나은 지원 연구에 소중히 쓰입니다.",
+    surveyBtn: "익명 설문 참여하기",
+    retakeBtn: "다시 하기",
+    clearBtn: "초기화",
+    confirmClear: "한 번 더 누르면 초기화",
+    disclaimer: "DandeMo.page 기반 · 자기 성찰용 진단이며 의학적 진단이 아닙니다.",
+    bands: {
+      high: {
+        title: "안정적으로 뿌리내리는 중",
+        desc: "나만의 정체성을 지키면서도 한국의 일상과 제도를 균형 있게 잘 헤쳐 나가고 있어요."
+      },
+      mid: {
+        title: "균형을 찾아가는 중",
+        desc: "전반적으로 잘 적응하고 있으며, 한두 영역의 실용적 팁이나 연결만 더해져도 훨씬 편해질 수 있어요."
+      },
+      low: {
+        title: "적응 에너지를 많이 쓰는 시기",
+        desc: "낯선 문화와 제도를 혼자 익히느라 지치기 쉬워요. 제도·언어·커뮤니티 지원이 큰 힘이 됩니다."
+      }
+    },
+    questions: [
+      { id: "q_1", area: "한국 생활 시스템", text: "은행, 병원, 관공서 등 한국의 일상적인 시스템을 이용하는 데 큰 불편이 없다." },
+      { id: "q_2", area: "언어와 의사소통", text: "내 필요를 한국어로 표현할 수 있거나, 언어 장벽이 있을 때 대처하는 나만의 방법이 있다." },
+      { id: "q_3", area: "사회적 연결", text: "한국에 온 뒤 마음을 나눌 수 있는 의미 있는 인간관계를 어느 정도 만들었다." },
+      { id: "q_4", area: "문화적 정체성", text: "한국 생활에 적응하면서도 나 본래의 문화적 정체성을 잘 지켜가고 있다고 느낀다." },
+      { id: "q_5", area: "문화 차이 대처", text: "직장이나 일상에서 문화적 차이나 오해가 생겼을 때 유연하게 대처할 자신이 있다." }
+    ]
+  },
+  zh: {
+    eyebrow: "自我评估 2",
+    title: "文化适应力自我评估",
+    subtitle: "请根据你目前的状态进行评分。1 = 完全不符合 · 5 = 完全符合",
+    answered: (n, total) => `已完成 ${n} / ${total}`,
+    lowLabel: "完全不符合",
+    highLabel: "完全符合",
+    noteLabel: "个人随笔（选填）",
+    noteHint: "目前在韩国的生活中，哪一部分让你觉得最轻松，哪一部分最消耗精力？",
+    notePlaceholder: "写下一点想法...",
+    lockedTitle: "你的文化适应力概览",
+    lockedRemaining: (left, total) => `完成上方全部 ${total} 题（还剩 ${left} 题），即可查看分数与重点建议。`,
+    ofMax: "/ 25分",
+    strongestLabel: "最稳固的优势：",
+    nurtureLabel: "需要多加支持的部分：",
+    bookBtn: "预约免费20分钟咨询",
+    kakaoBtn: "KakaoTalk 一对一咨询",
+    surveyTitle: "参与白皮书匿名问卷（3–5分钟）",
+    surveyDesc: "欢迎匿名分享您在韩生活的挑战与经历，帮助 DandeMo 推动更贴合需求的支持服务。",
+    surveyBtn: "填写研究问卷",
+    retakeBtn: "重新测试",
+    clearBtn: "清除重填",
+    confirmClear: "再点一次清除",
+    disclaimer: "参考 DandeMo.page · 仅作个人自我觉察使用，不构成临床诊断。",
+    bands: {
+      high: {
+        title: "稳步扎根、适应良好",
+        desc: "你既能保持自身的文化认同，也能比较从容地应对韩国的日常与社会系统。"
+      },
+      mid: {
+        title: "逐步适应中",
+        desc: "你整体上适应得不错，如果在个别方面获得更多实用工具或社群支持，生活会更轻松。"
+      },
+      low: {
+        title: "适应初期磨合阶段",
+        desc: "适应新的文化环境需要很多能量，在制度、语言或社群方面获得针对性支持会很有帮助。"
+      }
+    },
+    questions: [
+      { id: "q_1", area: "韩国生活系统", text: "我能比较自如地使用韩国的日常系统（如银行、医院、政务服务等）。" },
+      { id: "q_2", area: "语言与沟通", text: "我能用韩语表达自己的需求，或在遇到语言障碍时有应对方法。" },
+      { id: "q_3", area: "社交连结", text: "来到韩国后，我已经建立了一些有意义的社交关系。" },
+      { id: "q_4", area: "文化认同", text: "在适应韩国生活的同时，我觉得自己依然能保持原有的文化身份认同。" },
+      { id: "q_5", area: "应对文化差异", text: "在工作或生活中遇到文化差异或误会时，我有信心妥善应对。" }
+    ]
+  }
+};
+
+let lang = sessionStorage.getItem("lang") || "en";
+if (!COPY[lang]) lang = "en";
+
+const root = document.getElementById("questions-root");
+const noteEl = document.getElementById("reflection-note");
+const resultsLockedEl = document.getElementById("results-locked");
+const resultsLockedActionsEl = document.getElementById("results-locked-actions");
+const lockedRemainingEl = document.getElementById("locked-remaining");
+const resultsUnlockedEl = document.getElementById("results-unlocked");
+const resultsBodyEl = document.getElementById("results-body");
+const progressPill = document.getElementById("progress-pill");
+const progressFill = document.getElementById("progress-fill");
+
+let resetArmed = false;
+let resetTimer = null;
+
+function getAnswer(qId) {
+  const v = parseInt(localStorage.getItem(qId) || "", 10);
+  return v >= 1 && v <= 5 ? v : null;
+}
+
+function applyStaticCopy() {
+  const t = COPY[lang];
+  document.documentElement.lang = lang;
+  document.getElementById("eyebrow-text").textContent = t.eyebrow;
+  document.getElementById("page-title").textContent = t.title;
+  document.getElementById("page-subtitle").textContent = t.subtitle;
+  document.getElementById("note-label").textContent = t.noteLabel;
+  document.getElementById("note-hint").textContent = t.noteHint;
+  noteEl.placeholder = t.notePlaceholder;
+  document.getElementById("locked-title").textContent = t.lockedTitle;
+  document.getElementById("btn-book").textContent = t.bookBtn;
+  document.getElementById("btn-kakao").textContent = t.kakaoBtn;
+  document.getElementById("survey-title").textContent = t.surveyTitle;
+  document.getElementById("survey-desc").textContent = t.surveyDesc;
+  document.getElementById("btn-survey-en").style.display = lang === "en" ? "flex" : "none";
+  document.getElementById("btn-survey-ko").style.display = lang === "ko" ? "flex" : "none";
+  document.getElementById("btn-survey-zh").style.display = lang === "zh" ? "flex" : "none";
+  document.getElementById("disclaimer-text").textContent = t.disclaimer;
+  if (!resetArmed) {
+    document.getElementById("reset-btn-done").textContent = t.retakeBtn;
+    document.getElementById("reset-btn-locked").textContent = t.clearBtn;
+  }
+  document.querySelectorAll(".lang-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.lang === lang);
+  });
+}
+
+function renderQuestions() {
+  const t = COPY[lang];
+  root.innerHTML = "";
+  t.questions.forEach(q => {
+    const val = getAnswer(q.id);
+    const card = document.createElement("article");
+    card.className = "q-card" + (val ? " answered" : "");
+
+    const btns = [1, 2, 3, 4, 5].map(n => `
+      <button type="button" class="opt-btn${val === n ? " selected" : ""}" data-qid="${q.id}" data-val="${n}" aria-pressed="${val === n}">${n}</button>
+    `).join("");
+
+    card.innerHTML = `
+      <p class="q-text">${q.text}</p>
+      <div class="scale">${btns}</div>
+      <div class="scale-legend"><span>${t.lowLabel}</span><span>${t.highLabel}</span></div>
+    `;
+    root.appendChild(card);
+  });
+
+  root.querySelectorAll(".opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const qid = btn.dataset.qid;
+      localStorage.setItem(qid, btn.dataset.val);
+
+      const card = btn.closest(".q-card");
+      card.classList.add("answered");
+      card.querySelectorAll(".opt-btn").forEach(b => {
+        const sel = b === btn;
+        b.classList.toggle("selected", sel);
+        b.setAttribute("aria-pressed", String(sel));
+      });
+      updateResults();
+    });
+  });
+}
+
+function bandForScore(total) {
+  const bands = COPY[lang].bands;
+  if (total >= 20) return bands.high;
+  if (total >= 14) return bands.mid;
+  return bands.low;
+}
+
+function updateResults() {
+  const t = COPY[lang];
+  const answers = t.questions.map(q => ({ ...q, score: getAnswer(q.id) }));
+  const count = answers.filter(a => a.score !== null).length;
+  progressPill.textContent = t.answered(count, t.questions.length);
+  progressFill.style.width = `${Math.round((count / t.questions.length) * 100)}%`;
+
+  if (count < t.questions.length) {
+    resultsLockedEl.style.display = "block";
+    resultsLockedActionsEl.style.display = "flex";
+    resultsUnlockedEl.style.display = "none";
+    lockedRemainingEl.textContent = t.lockedRemaining(t.questions.length - count, t.questions.length);
+    return;
+  }
+
+  const total = answers.reduce((sum, a) => sum + a.score, 0);
+  const band = bandForScore(total);
+  const sorted = [...answers].sort((a, b) => b.score - a.score);
+  const strongest = sorted[0];
+  const lowest = sorted[sorted.length - 1];
+
+  resultsLockedEl.style.display = "none";
+  resultsLockedActionsEl.style.display = "none";
+  resultsUnlockedEl.style.display = "block";
+
+  resultsBodyEl.innerHTML = `
+    <div class="score-top">
+      <div class="score-badge">
+        <span class="score-num">${total}</span>
+        <span class="score-den">${t.ofMax}</span>
+      </div>
+      <div>
+        <h2 class="band-title">${band.title}</h2>
+        <p class="band-desc">${band.desc}</p>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <p><b>${t.strongestLabel}</b> ${strongest.area} (${strongest.score}/5)</p>
+      <p><b>${t.nurtureLabel}</b> ${lowest.area} (${lowest.score}/5)</p>
+    </div>
+  `;
+}
+
+function wireResetButton(btn, key) {
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    const t = COPY[lang];
+    if (!resetArmed) {
+      resetArmed = true;
+      btn.classList.add("confirming");
+      btn.textContent = t.confirmClear;
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        resetArmed = false;
+        btn.classList.remove("confirming");
+        btn.textContent = COPY[lang][key];
+      }, 3000);
+      return;
+    }
+    resetArmed = false;
+    clearTimeout(resetTimer);
+    btn.classList.remove("confirming");
+    btn.textContent = t[key];
+    COPY.en.questions.forEach(q => localStorage.removeItem(q.id));
+    localStorage.removeItem("reflection_note");
+    noteEl.value = "";
+    renderQuestions();
+    updateResults();
+  });
+}
+
+document.querySelectorAll(".lang-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    lang = btn.dataset.lang;
+    sessionStorage.setItem("lang", lang);
+    resetArmed = false;
+    clearTimeout(resetTimer);
+    document.getElementById("reset-btn-locked").classList.remove("confirming");
+    document.getElementById("reset-btn-done").classList.remove("confirming");
+    applyStaticCopy();
+    renderQuestions();
+    updateResults();
+  });
+});
+
+wireResetButton(document.getElementById("reset-btn-locked"), "clearBtn");
+wireResetButton(document.getElementById("reset-btn-done"), "retakeBtn");
+
+noteEl.value = localStorage.getItem("reflection_note") || "";
+noteEl.addEventListener("input", () => {
+  localStorage.setItem("reflection_note", noteEl.value);
+});
+
+applyStaticCopy();
+renderQuestions();
+updateResults();
+</script>
+</body>
+</html>

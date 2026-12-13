@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DandeMo · Survey Language</title>
+<style>
+  :root {
+    --bg: #FAF0DF;
+    --surface: #FFFDF8;
+    --surface-hover: #F5E7CE;
+    --ink: #1D2B24;
+    --muted: #5C6B63;
+    --accent: #0E6E52;
+    --accent-soft: #E1EFE9;
+    --border: #E5D7BE;
+    --shadow: 0 6px 20px rgba(29, 43, 36, 0.07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131B17;
+      --surface: #1B2721;
+      --surface-hover: #23332B;
+      --ink: #F4EFE4;
+      --muted: #A7B5AD;
+      --accent: #3FB98E;
+      --accent-soft: #1B392D;
+      --border: #2C3D34;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 20px calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+  }
+  .brand-name {
+    font-family: Hahmlet, Georgia, serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--accent);
+  }
+  .header {
+    text-align: center;
+    padding: 4px 6px 0;
+  }
+  .header h1 {
+    font-family: Hahmlet, Georgia, serif;
+    font-size: 22px;
+    line-height: 1.35;
+    margin: 0 0 8px;
+    font-weight: 700;
+  }
+  .sub {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 4px;
+  }
+  a.lang-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  a.lang-card:hover, a.lang-card:active {
+    background: var(--surface-hover);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .lang-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .lang-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .lang-desc {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .lang-go {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .meta-note {
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--muted);
+    padding: 4px 8px 0;
+  }
+  .footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    opacity: 0.9;
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12h18"/>
+          <path d="M12 3a14 14 0 0 1 0 18"/>
+          <path d="M12 3a14 14 0 0 0 0 18"/>
+        </svg>
+      </div>
+      <span class="brand-name">DandeMo</span>
+    </div>
+
+    <header class="header">
+      <h1>Choose your language<br>언어를 선택하세요 · 请选择语言</h1>
+      <p class="sub">
+        20-question anonymous survey for multicultural women in Korea<br>
+        한국 거주 다문화 여성 20문항 익명 설문 · 在韩多元文化女性20题匿名问卷
+      </p>
+    </header>
+
+    <nav class="choices" aria-label="Survey languages">
+      <a class="lang-card" href="https://docs.google.com/forms/d/e/1FAIpQLSfOFpHlLJMWtPbpth8kqAhUrCR0KIbfErieN1uLbinJutfocQ/viewform">
+        <div class="lang-left">
+          <span class="lang-title">English</span>
+          <span class="lang-desc">Understanding Challenges of Multicultural Women in Korea Survey</span>
+        </div>
+        <span class="lang-go" aria-hidden="true">→</span>
+      </a>
+
+      <a class="lang-card" href="https://docs.google.com/forms/d/e/1FAIpQLSdov0LwIxq_q4NqIEZ3J4XpXJga3kV0UXujp27Wd1-3BmkISg/viewform">
+        <div class="lang-left">
+          <span class="lang-title">한국어</span>
+          <span class="lang-desc">한국 거주 다문화 여성의 어려움 이해를 위한 설문조사</span>
+        </div>
+        <span class="lang-go" aria-hidden="true">→</span>
+      </a>
+
+      <a class="lang-card" href="https://docs.google.com/forms/d/e/1FAIpQLSf7O7ChV0RS1q8eWo9duANAZ6JpeF_rNqp0BShNYvWUzjsdWQ/viewform">
+        <div class="lang-left">
+          <span class="lang-title">中文</span>
+          <span class="lang-desc">了解在韩多元文化女性面临的困境调查问卷</span>
+        </div>
+        <span class="lang-go" aria-hidden="true">→</span>
+      </a>
+    </nav>
+
+    <p class="meta-note">
+      Takes ~3–5 minutes · Anonymous · Includes a holiday e-card at the end<br>
+      약 3–5분 소요 · 익명 진행 · 완료 시 홀리데이 e-카드 제공<br>
+      约需3–5分钟 · 匿名填写 · 完成后可领取节日电子贺卡
+    </p>
+
+    <div class="footer">
+      dandemo.page · @dandemo.official
+    </div>
+  </main>
+</body>
+</html>

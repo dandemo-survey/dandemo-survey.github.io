@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DandeMo · Tools &amp; Survey</title>
+<meta name="description" content="DandeMo self-check tools and research survey for multicultural women in Korea.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #FAF0DF;
+    --surface: #FFF8EC;
+    --card: #F3E4C6;
+    --ink: #1E2B24;
+    --muted: #5B665F;
+    --line: rgba(30, 43, 36, 0.14);
+    --green: #0E6E52;
+    --green-soft: rgba(14, 110, 82, 0.10);
+    --shadow: 0 2px 10px rgba(30, 43, 36, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141917;
+      --surface: #1D2421;
+      --card: #232B27;
+      --ink: #F4EFE6;
+      --muted: #A4ACA6;
+      --line: rgba(244, 239, 230, 0.14);
+      --green: #4DA98A;
+      --green-soft: rgba(77, 169, 138, 0.16);
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 40px 20px calc(36px + env(safe-area-inset-bottom));
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--green-soft);
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .brand-name {
+    font-family: Hahmlet, Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: 0.01em;
+  }
+  header h1 {
+    font-family: Hahmlet, Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    line-height: 1.3;
+    font-weight: 700;
+    margin: 0 0 10px;
+  }
+  .sub {
+    margin: 0 0 28px;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+  .tools {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  a.tool {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  a.tool:hover, a.tool:focus-visible {
+    border-color: var(--green);
+    background: var(--card);
+    transform: translateY(-1px);
+  }
+  .tool-left { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .tool-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+  .tool-title { font-size: 17px; font-weight: 700; }
+  .tool-desc { font-size: 13px; line-height: 1.45; color: var(--muted); }
+  .tool-go {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--green);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .note {
+    margin: 26px 0 0;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  footer {
+    margin-top: 30px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M3 12h18"/>
+        <path d="M12 3a14 14 0 0 1 0 18"/>
+        <path d="M12 3a14 14 0 0 0 0 18"/>
+      </svg>
+    </div>
+    <span class="brand-name">DandeMo</span>
+  </div>
+
+  <header>
+    <h1>Self-check tools &amp; survey</h1>
+    <p class="sub">
+      Short, anonymous reflections for multicultural women in Korea.<br>
+      한국 거주 다문화 여성을 위한 짧은 자가진단 · 在韩多元文化女性的简短自我评估
+    </p>
+  </header>
+
+  <nav class="tools" aria-label="DandeMo tools">
+    <a class="tool" href="resilience/">
+      <span class="tool-left">
+        <span class="tool-kicker">Assessment 1</span>
+        <span class="tool-title">Resilience Assessment</span>
+        <span class="tool-desc">5 statements · see your snapshot &amp; focus area · EN · 한국어 · 中文</span>
+      </span>
+      <span class="tool-go" aria-hidden="true">&rarr;</span>
+    </a>
+
+    <a class="tool" href="cultural-adaptability/">
+      <span class="tool-left">
+        <span class="tool-kicker">Assessment 2</span>
+        <span class="tool-title">Cultural Adaptability</span>
+        <span class="tool-desc">5 statements · see your snapshot &amp; focus area · EN · 한국어 · 中文</span>
+      </span>
+      <span class="tool-go" aria-hidden="true">&rarr;</span>
+    </a>
+
+    <a class="tool" href="survey/">
+      <span class="tool-left">
+        <span class="tool-kicker">Research survey</span>
+        <span class="tool-title">White Paper Survey</span>
+        <span class="tool-desc">20 questions · about 3–5 minutes · anonymous · English · 한국어 · 中文</span>
+      </span>
+      <span class="tool-go" aria-hidden="true">&rarr;</span>
+    </a>
+  </nav>
+
+  <p class="note">
+    These self-checks are for personal reflection, not a clinical diagnosis.
+    Answers stay in your own browser.<br>
+    자가진단은 개인 성찰용이며 의학적 진단이 아닙니다. 응답은 브라우저에만 저장됩니다.
+  </p>
+
+  <footer>
+    <span>dandemo.page</span>
+    <a href="https://www.instagram.com/dandemo.official/" rel="noopener">@dandemo.official</a>
+  </footer>
+</main>
+</body>
+</html>
