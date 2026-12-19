@@ -57,17 +57,32 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 14px;
     padding-bottom: 12px;
     border-bottom: 1px solid var(--line);
   }
   .brand {
-    font-family: "Bodoni Moda", "Hahmlet", Georgia, serif;
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--ink);
-    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .brand-logo {
+    display: inline-block;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 5px 10px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  }
+  .brand-logo img {
+    display: block;
+    height: 40px;
+    width: auto;
+    max-width: 100%;
+  }
+  @media (min-width: 480px) {
+    .brand-logo img { height: 46px; }
   }
   .brand-right {
     display: flex;
@@ -459,7 +474,7 @@
 <body>
 <div class="wrap">
   <div class="brand-row">
-    <div class="brand">DandeMo</div>
+    <div class="brand"><span class="brand-logo"><img src="../assets/dandemo-logo.png" alt="DandeMo — Transforming Resilience into Opportunity"></span></div>
     <div class="brand-right">
       <div class="lang-switch" role="group" aria-label="Language">
         <button type="button" class="lang-btn" data-lang="en">EN</button>
