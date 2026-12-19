@@ -52,16 +52,19 @@
   }
   .brand-logo {
     display: inline-block;
-    background: #ffffff;
-    border-radius: 10px;
-    padding: 5px 10px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
   }
   .brand-logo img {
     display: block;
-    height: 56px;
+    height: 72px;
     width: auto;
     max-width: 100%;
+  }
+  @media (prefers-color-scheme: dark) {
+    .brand-logo {
+      background: rgba(250, 240, 223, 0.92);
+      border-radius: 10px;
+      padding: 6px 12px;
+    }
   }
   header {
     text-align: center;
