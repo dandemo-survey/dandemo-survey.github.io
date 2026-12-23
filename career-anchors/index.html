@@ -510,7 +510,7 @@
     <div id="results-unlocked" style="display:none;">
       <div id="results-body"></div>
       <div class="actions">
-        <a class="btn-primary" id="btn-book" href="https://docs.google.com/forms/d/e/1FAIpQLSfIyrDAYINBPCvpp2_QXgQxuowlKHWHIYO3F2LeIVWHeTlccg/viewform">Book Free 20-Min Call</a>
+        <a class="btn-primary" id="btn-book" href="https://dandemo.page/consult/">Book Free 20-Min Call</a>
         <a class="btn-secondary" id="btn-kakao" href="https://pf.kakao.com/_xfDVxmX/chat">Chat on KakaoTalk</a>
         <button type="button" class="btn-ghost" id="reset-btn-done">Retake</button>
       </div>
@@ -834,6 +834,7 @@ function applyStaticCopy() {
   noteEl.placeholder = t.notePlaceholder;
   document.getElementById("locked-title").textContent = t.lockedTitle;
   document.getElementById("btn-book").textContent = t.bookBtn;
+  document.getElementById("btn-book").href = lang === "ko" ? "https://dandemo.page/consult/?lang=ko" : lang === "zh" ? "https://dandemo.page/consult/?lang=zh" : "https://dandemo.page/consult/";
   document.getElementById("btn-kakao").textContent = t.kakaoBtn;
   document.getElementById("survey-title").textContent = t.surveyTitle;
   document.getElementById("survey-desc").textContent = t.surveyDesc;
