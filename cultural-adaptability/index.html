@@ -611,7 +611,8 @@ const COPY = {
   }
 };
 
-let lang = sessionStorage.getItem("lang") || "en";
+const urlLang = new URLSearchParams(location.search).get("lang");
+let lang = (urlLang && COPY[urlLang]) ? urlLang : (sessionStorage.getItem("lang") || "en");
 if (!COPY[lang]) lang = "en";
 
 const root = document.getElementById("questions-root");
